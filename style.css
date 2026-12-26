@@ -1,0 +1,41 @@
+:root { color-scheme: light dark; --wall: #eef0ec; --ink: #0e1b2a; --soft: #4d5a67; --rule: #cfd4d0; --link: #1d5f9e; --tape: linear-gradient(#74b4ec, #5aa2e0 40%, #4e96d6); --grain: .05; }
+@media (prefers-color-scheme: dark) { :root { --wall: #111c29; --ink: #eef1f3; --soft: #a9b5c0; --rule: #2b3a4a; --link: #8ec4f3; --grain: .09; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.75rem clamp(1.25rem, 5vw, 3rem) 5rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 3px; }
+nav { display: flex; gap: .25rem 1.5rem; flex-wrap: wrap; font-weight: 600; }
+nav a { text-decoration: none; padding: .35rem 0; } nav a:hover { text-decoration: underline; }
+h1, h2 { font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.2; }
+
+/* Painter's tape: the strip is torn at both ends, the shadow lies on the holder because a clip would cut it off. */
+.strip { display: block; width: fit-content; filter: drop-shadow(0 .12rem .22rem rgb(0 0 0 / .28)); }
+.strip > span { display: block; white-space: nowrap; background: var(--tape); color: #0e1b2a; font-weight: 800; letter-spacing: -.015em; padding: .22em .6em .26em;
+  clip-path: polygon(.10em 0, calc(100% - .02em) 0, calc(100% - .13em) 14%, calc(100% - .01em) 27%, calc(100% - .11em) 42%, calc(100% - .03em) 56%, calc(100% - .14em) 71%, calc(100% - .04em) 86%, calc(100% - .12em) 100%, .03em 100%, .13em 85%, .01em 70%, .12em 55%, .02em 40%, .14em 26%, .04em 12%); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem clamp(1rem, 4vw, 3.5rem); align-items: center; margin: 1.5rem 0 4rem; }
+.hero h1 { font-size: clamp(1.75rem, 4.1vw, 3.1rem); margin: 0 0 1.75rem; }
+.hero .strip:first-child { rotate: -1.2deg; } .hero .strip + .strip { margin: .08em 0 0 .3em; rotate: .5deg; } .hero .strip:nth-child(3) { margin-left: .12em; rotate: -.6deg; }
+.hero p { font-size: 1.1875rem; max-width: 34rem; }
+.hero img { width: 100%; height: auto; display: block; }
+a.store { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--wall); font-weight: 600; text-decoration: none; }
+
+.items { list-style: none; margin: 0 0 4rem; padding: 0; border-top: 1px solid var(--rule); }
+.items li { display: grid; grid-template-columns: 4.25rem minmax(0, 15rem) minmax(0, 1fr); gap: .25rem 1rem; padding: 1.4rem 0 .4rem; border-bottom: 1px solid var(--rule); }
+.items .strip { font: 800 1.125rem/1.2 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; height: fit-content; }
+.items li:nth-child(even) .strip { rotate: 1.5deg; } .items li:nth-child(odd) .strip { rotate: -2deg; }
+.items h2 { font-size: 1.25rem; margin: 0; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2.5rem; }
+.plans h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+
+.text { max-width: 44rem; margin-inline: auto; }
+.text h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 2rem 0 2rem; } .text .strip { rotate: -.8deg; }
+.text h2 { font-size: 1.3125rem; margin: 2.5rem 0 .5rem; text-wrap: balance; }
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); margin-top: 1.75rem; } .hero h1 { font-size: clamp(1.6rem, 7.6vw, 3rem); }
+  .items li { grid-template-columns: 3.5rem minmax(0, 1fr); } .items p { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
