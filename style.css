@@ -29,12 +29,32 @@ a.store { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; ba
 .items li:nth-child(even) .strip { rotate: 1.5deg; } .items li:nth-child(odd) .strip { rotate: -2deg; }
 .items h2 { font-size: 1.25rem; margin: 0; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2.5rem; }
+.plans:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(16rem, 40%), 1fr)); }
 .plans h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
 
 .text { max-width: 44rem; margin-inline: auto; }
 .text h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 2rem 0 2rem; } .text .strip { rotate: -.8deg; }
 .text h2 { font-size: 1.3125rem; margin: 2.5rem 0 .5rem; text-wrap: balance; }
+
+/* The template pages: the sheet hangs on the wall, filled in by hand, with the checklist behind it. */
+.hero.sheet { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.get { margin: 0 0 1.1rem; } .get a { margin-bottom: .4rem; } .hero .get, .hero .free { font-size: 1rem; color: var(--soft); }
+a.store.second { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.pinned { position: relative; } .hero .pinned { padding: 9% 5% 2% 0; }
+.pinned img { display: block; width: 100%; height: auto; background: #fff; filter: drop-shadow(0 .3rem .7rem rgb(0 0 0 / .25)); rotate: -1.4deg; }
+.pinned img.back { position: absolute; top: 1%; right: 0; width: 88%; rotate: 3deg; }
+.pinned i { position: absolute; width: 17%; aspect-ratio: 3.3; filter: drop-shadow(0 .12rem .22rem rgb(0 0 0 / .28)); }
+.pinned i::before { content: ""; position: absolute; inset: 0; background: var(--tape); clip-path: polygon(3% 0, 99% 0, 96% 14%, 100% 27%, 97% 42%, 99% 56%, 95% 71%, 99% 86%, 97% 100%, 1% 100%, 4% 85%, 0 70%, 3% 55%, 1% 40%, 4% 26%, 1% 12%); }
+.part { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: .75rem 3rem; padding: 2.25rem 0 1.5rem; border-top: 1px solid var(--rule); }
+.part h2 { font-size: 1.5rem; margin: 0; text-wrap: balance; } .part small { font-size: .9375rem; color: var(--soft); }
+.part dl { margin: 0; } .part dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .1rem 1.5rem; margin-bottom: .9rem; } .part dt { font-weight: 700; } .part dd { margin: 0; max-width: 62ch; }
+.pairs { border-collapse: collapse; width: 100%; max-width: 46rem; } .pairs th { text-align: left; font-size: .9375rem; font-weight: 600; color: var(--soft); padding: 0 1rem .4rem 0; } .pairs td { vertical-align: top; padding: .6rem 1rem .6rem 0; border-top: 1px solid var(--rule); } .pairs th:first-child { width: 9.5rem; } .pairs td:first-child { color: var(--soft); }
+.steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: start; } .steps .strip { font: 800 1rem/1.2 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; rotate: -2deg; } .steps li:nth-child(even) .strip { rotate: 1.5deg; }
+.checks { columns: 2; column-gap: 2.5rem; } .checks section { break-inside: avoid; margin-bottom: 1.25rem; } .checks h3 { font-size: 1.0625rem; margin: 0 0 .25rem; } .checks ul { list-style: none; margin: 0; padding: 0; }
+.checks li { position: relative; padding: .1rem 0 .1rem 1.6rem; line-height: 1.5; } .checks li::before { content: ""; position: absolute; left: 0; top: .42em; width: .8rem; height: .8rem; border: 1.5px solid var(--soft); border-radius: 2px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 1.5rem 3rem; align-items: start; }
 @media (max-width: 52rem) {
+  .hero.sheet, .part, .app { grid-template-columns: minmax(0, 1fr); } .part { padding-top: 1.75rem; } .part dl div { grid-template-columns: minmax(0, 1fr); } .pairs th:first-child { width: 6.5rem; } .checks { columns: 1; } .app .pinned { max-width: 20rem; margin: 1rem 0 1rem .5rem; }
   .hero { grid-template-columns: minmax(0, 1fr); margin-top: 1.75rem; } .hero h1 { font-size: clamp(1.6rem, 7.6vw, 3rem); }
   .items li { grid-template-columns: 3.5rem minmax(0, 1fr); } .items p { grid-column: 2; }
 }
